@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<root BTCPP_format="4" main_tree_to_execute="Independent Dual-Arm Motion">
+  <!--
+    Each arm goes to its own, unrelated joint target. The two motions are
+    planned together: planning each arm separately while both move would not
+    check one arm against the other.
+
+    Joint values live in waypoints/waypoints.yaml, generated and checked by
+    tools/generate_waypoints.py. Do not add joint numbers here.
+  -->
+  <BehaviorTree ID="Independent Dual-Arm Motion" _description="Both arms move to unrelated joint targets at the same time, planned as one trajectory, then return home.">
+    <Control ID="Sequence" name="TopLevelSequence">
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Cell Home"
+        joint_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Independent Reach"
+        joint_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+      <Action ID="WaitForDuration" delay_duration="1.0" />
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Cell Home"
+        joint_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+    </Control>
+  </BehaviorTree>
+  <TreeNodesModel>
+    <SubTree ID="Independent Dual-Arm Motion">
+      <MetadataFields>
+        <Metadata runnable="true" />
+        <Metadata subcategory="Dual-Arm Cell" />
+      </MetadataFields>
+    </SubTree>
+  </TreeNodesModel>
+</root>

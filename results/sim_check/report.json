@@ -1,0 +1,321 @@
+{
+  "mujoco": "3.6.0",
+  "view_formula": {
+    "checks": {
+      "conversion_reproduces_random_poses": true
+    },
+    "passed": true,
+    "worst_error": 1.3322676295501878e-15
+  },
+  "lift_measured": {
+    "checks": {
+      "all_moves_succeeded": true,
+      "cube_lifted": true,
+      "cube_never_dropped": true,
+      "cube_placed_back": true,
+      "arms_back_home": true,
+      "no_forbidden_contact": true,
+      "both_pads_touch_while_airborne": true,
+      "tf_shows_the_cube_where_it_is": true,
+      "cube_has_one_tf_parent": true,
+      "no_static_transform_pins_the_cube": true,
+      "arm_and_camera_frames_still_right": true,
+      "view_gets_no_single_value_for_the_cube": true,
+      "view_gets_all_arm_joints": true,
+      "view_draws_the_cube_where_it_is": true
+    },
+    "passed": true,
+    "moves": [
+      {
+        "to": "Grasp Standoff",
+        "succeeded": true,
+        "samples": 181,
+        "joint_error_deg": 0.0014299514619549546,
+        "cube_rise_end_mm": 0.0,
+        "cube_rise_min_mm": 0.0,
+        "cube_max_fall_speed_m_s": 0.0,
+        "tf_cube_error_mm": 0.0,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0009563866699195606,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "to": "Grasp Contact",
+        "succeeded": true,
+        "samples": 180,
+        "joint_error_deg": 0.15992381779889206,
+        "cube_rise_end_mm": -0.06484274582430061,
+        "cube_rise_min_mm": -0.19981533114776795,
+        "cube_max_fall_speed_m_s": 0.001722545958170603,
+        "tf_cube_error_mm": 8.305589448964615e-06,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.001155631596750465,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          3.705126573587933e-05,
+          3.942179047202134e-05
+        ]
+      },
+      {
+        "to": "Grasp Lifted",
+        "succeeded": true,
+        "samples": 303,
+        "joint_error_deg": 0.16161299810973948,
+        "cube_rise_end_mm": 79.60011489299413,
+        "cube_rise_min_mm": -0.05741262166292227,
+        "cube_max_fall_speed_m_s": 8.949499626595201e-05,
+        "tf_cube_error_mm": 3.391615473421731e-05,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0010975298359157811,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          9.331190501041938e-05,
+          4.313035970652379e-05
+        ]
+      },
+      {
+        "to": "Grasp Contact",
+        "succeeded": true,
+        "samples": 180,
+        "joint_error_deg": 0.16127108165321294,
+        "cube_rise_end_mm": 0.07088871725613455,
+        "cube_rise_min_mm": 0.06509308730795471,
+        "cube_max_fall_speed_m_s": 0.07481112412215278,
+        "tf_cube_error_mm": 1.4109483993603867e-05,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0011487426355298582,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          5.8939652280849043e-05,
+          5.551498597887529e-05
+        ]
+      },
+      {
+        "to": "Grasp Standoff",
+        "succeeded": true,
+        "samples": 123,
+        "joint_error_deg": 0.0003093398502831662,
+        "cube_rise_end_mm": -1.2212453270876722e-12,
+        "cube_rise_min_mm": -0.28025171372847435,
+        "cube_max_fall_speed_m_s": 0.0044748626339614775,
+        "tf_cube_error_mm": 4.0657581468206416e-17,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0009563853406079218,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          2.2204530016924773e-13,
+          0.0
+        ]
+      },
+      {
+        "to": "Cell Home",
+        "succeeded": true,
+        "samples": 244,
+        "joint_error_deg": 1.4503329347473637e-12,
+        "cube_rise_end_mm": -1.2212453270876722e-12,
+        "cube_rise_min_mm": -1.2212453270876722e-12,
+        "cube_max_fall_speed_m_s": 0.0,
+        "tf_cube_error_mm": 4.0657581468206416e-17,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0008774452864071271,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          2.2204486341882225e-13,
+          0.0
+        ]
+      }
+    ],
+    "cube_tf_parents": [
+      "world"
+    ],
+    "placement_error_mm": 0.25725184834920456,
+    "forbidden_contacts_mm": {},
+    "pad_penetration_mm": {
+      "deepest": 1.0307650547431826,
+      "shallowest_while_airborne": 0.47760792045206063
+    },
+    "camera_encoding": "rgb8"
+  },
+  "lift_waypoint": {
+    "checks": {
+      "all_moves_succeeded": true,
+      "cube_lifted": true,
+      "cube_never_dropped": true,
+      "cube_placed_back": true,
+      "arms_back_home": true,
+      "no_forbidden_contact": true,
+      "both_pads_touch_while_airborne": true,
+      "tf_shows_the_cube_where_it_is": true,
+      "cube_has_one_tf_parent": true,
+      "no_static_transform_pins_the_cube": true,
+      "arm_and_camera_frames_still_right": true,
+      "view_gets_no_single_value_for_the_cube": true,
+      "view_gets_all_arm_joints": true,
+      "view_draws_the_cube_where_it_is": true
+    },
+    "passed": true,
+    "moves": [
+      {
+        "to": "Grasp Standoff",
+        "succeeded": true,
+        "samples": 183,
+        "joint_error_deg": 0.00047017419826203604,
+        "cube_rise_end_mm": 0.0,
+        "cube_rise_min_mm": 0.0,
+        "cube_max_fall_speed_m_s": 0.0,
+        "tf_cube_error_mm": 0.0,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0009563853454795464,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "to": "Grasp Contact",
+        "succeeded": true,
+        "samples": 184,
+        "joint_error_deg": 0.1599208556456998,
+        "cube_rise_end_mm": -0.06585336116549101,
+        "cube_rise_min_mm": -0.199369306316588,
+        "cube_max_fall_speed_m_s": 0.0017187009165224997,
+        "tf_cube_error_mm": 3.5151424964109364e-06,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0010785256716345044,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          3.8175894240759064e-05,
+          3.9753226583827984e-05
+        ]
+      },
+      {
+        "to": "Grasp Lifted",
+        "succeeded": true,
+        "samples": 304,
+        "joint_error_deg": 0.16049389859237453,
+        "cube_rise_end_mm": 79.5759036826078,
+        "cube_rise_min_mm": -0.06630187823963851,
+        "cube_max_fall_speed_m_s": 8.836515600349307e-05,
+        "tf_cube_error_mm": 3.2351767164059095e-05,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0010674305777761497,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          4.256833620675473e-05,
+          1.4688877218970407e-05
+        ]
+      },
+      {
+        "to": "Grasp Contact",
+        "succeeded": true,
+        "samples": 181,
+        "joint_error_deg": 0.15976091587390806,
+        "cube_rise_end_mm": -0.04571910306083726,
+        "cube_rise_min_mm": -0.051809435583138885,
+        "cube_max_fall_speed_m_s": 0.07520892749639532,
+        "tf_cube_error_mm": 1.187918813831108e-05,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0011204099748337714,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          4.869437620576617e-05,
+          4.569085152842595e-05
+        ]
+      },
+      {
+        "to": "Grasp Standoff",
+        "succeeded": true,
+        "samples": 120,
+        "joint_error_deg": 0.0016806541181699603,
+        "cube_rise_end_mm": -1.2212453270876722e-12,
+        "cube_rise_min_mm": -0.0455886235737335,
+        "cube_max_fall_speed_m_s": 0.0004139524077860608,
+        "tf_cube_error_mm": 7.453889935837843e-17,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0009563853142877023,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          1.1102231259547769e-13,
+          0.0
+        ]
+      },
+      {
+        "to": "Cell Home",
+        "succeeded": true,
+        "samples": 240,
+        "joint_error_deg": 2.709832588606916e-12,
+        "cube_rise_end_mm": -1.2212453270876722e-12,
+        "cube_rise_min_mm": -1.2212453270876722e-12,
+        "cube_max_fall_speed_m_s": 0.0,
+        "tf_cube_error_mm": 0.0,
+        "tf_cell_frame_errors_mm": {
+          "left_contact_frame": 0.0008774452866552479,
+          "scene_camera_optical_frame": 0.0
+        },
+        "drawn_cube_error_mm_deg": [
+          1.5700924952403384e-13,
+          0.0
+        ]
+      }
+    ],
+    "cube_tf_parents": [
+      "world"
+    ],
+    "placement_error_mm": 0.0440141910082306,
+    "forbidden_contacts_mm": {},
+    "pad_penetration_mm": {
+      "deepest": 1.0853204643222298,
+      "shallowest_while_airborne": 0.9729179035052491
+    },
+    "camera_encoding": "rgb8"
+  },
+  "left_reach": {
+    "checks": {
+      "all_moves_succeeded": true,
+      "arm_reached_every_waypoint": true,
+      "cube_untouched": true,
+      "no_forbidden_contact": true
+    },
+    "passed": true,
+    "moves": [
+      {
+        "to": "Left Reach Standoff",
+        "succeeded": true,
+        "joint_error_deg": 1.0135359103451257e-08
+      },
+      {
+        "to": "Left Reach Near",
+        "succeeded": true,
+        "joint_error_deg": 2.324699222228499e-10
+      },
+      {
+        "to": "Left Reach Standoff",
+        "succeeded": true,
+        "joint_error_deg": 1.5540190173630744e-11
+      },
+      {
+        "to": "Cell Home",
+        "succeeded": true,
+        "joint_error_deg": 5.767315070560266e-08
+      }
+    ],
+    "cube_moved_mm": 0.0,
+    "forbidden_contacts": []
+  }
+}

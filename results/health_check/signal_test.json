@@ -1,0 +1,395 @@
+{
+  "stage": "health_check",
+  "name": "signal_test",
+  "generated_utc": "2026-12-01T13:51:38.383064+00:00",
+  "probe_contacts": {
+    "clean": true,
+    "violations_mm": {},
+    "allowed_max_penetration_mm": {
+      "central_table_link + cube_link": 0.602,
+      "cube_link + left_pad_link": 3.299,
+      "cube_link + right_pad_link": 2.741
+    }
+  },
+  "checkpoints": [
+    "on table",
+    "held",
+    "squeezed",
+    "shift +y",
+    "shift -y",
+    "shift +z",
+    "roll +",
+    "roll -",
+    "pitch +",
+    "pitch -",
+    "yaw +",
+    "yaw -"
+  ],
+  "speed": {
+    "twins": 25,
+    "simulated_seconds_each": 13.700000000000001,
+    "wall_seconds": 0.5338706780021312,
+    "times_real_time_total": 641.5411336725123
+  },
+  "resolution": {
+    "UR10e built-in": {
+      "one steady hold": {
+        "shift x": {
+          "std": 2.7652552916744146,
+          "unit": "mm",
+          "fraction_of_prior": 0.5530510583348829
+        },
+        "shift y": {
+          "std": 3.769098036433912,
+          "unit": "mm",
+          "fraction_of_prior": 0.7538196072867824
+        },
+        "shift z": {
+          "std": 4.418962660767153,
+          "unit": "mm",
+          "fraction_of_prior": 0.8837925321534306
+        },
+        "turn x": {
+          "std": 0.4265424712235867,
+          "unit": "deg",
+          "fraction_of_prior": 0.6093463874622667
+        },
+        "turn y": {
+          "std": 0.12800478430956985,
+          "unit": "deg",
+          "fraction_of_prior": 0.1828639775850998
+        },
+        "turn z": {
+          "std": 0.20982188386341646,
+          "unit": "deg",
+          "fraction_of_prior": 0.29974554837630923
+        }
+      },
+      "hold + second squeeze": {
+        "shift x": {
+          "std": 1.7070319246002168,
+          "unit": "mm",
+          "fraction_of_prior": 0.3414063849200434
+        },
+        "shift y": {
+          "std": 2.5093426620109005,
+          "unit": "mm",
+          "fraction_of_prior": 0.5018685324021801
+        },
+        "shift z": {
+          "std": 3.5631407850123984,
+          "unit": "mm",
+          "fraction_of_prior": 0.7126281570024796
+        },
+        "turn x": {
+          "std": 0.2783912016213572,
+          "unit": "deg",
+          "fraction_of_prior": 0.3977017166019389
+        },
+        "turn y": {
+          "std": 0.07459892479452265,
+          "unit": "deg",
+          "fraction_of_prior": 0.10656989256360379
+        },
+        "turn z": {
+          "std": 0.13957591479204776,
+          "unit": "deg",
+          "fraction_of_prior": 0.19939416398863966
+        }
+      },
+      "all probing moves": {
+        "shift x": {
+          "std": 0.44600040802517377,
+          "unit": "mm",
+          "fraction_of_prior": 0.08920008160503475
+        },
+        "shift y": {
+          "std": 0.6716950031824678,
+          "unit": "mm",
+          "fraction_of_prior": 0.13433900063649357
+        },
+        "shift z": {
+          "std": 0.49596980766296034,
+          "unit": "mm",
+          "fraction_of_prior": 0.09919396153259206
+        },
+        "turn x": {
+          "std": 0.07921464717572382,
+          "unit": "deg",
+          "fraction_of_prior": 0.11316378167960547
+        },
+        "turn y": {
+          "std": 0.033061327464228844,
+          "unit": "deg",
+          "fraction_of_prior": 0.047230467806041204
+        },
+        "turn z": {
+          "std": 0.03629896380499974,
+          "unit": "deg",
+          "fraction_of_prior": 0.05185566257857105
+        }
+      }
+    },
+    "add-on, medium": {
+      "one steady hold": {
+        "shift x": {
+          "std": 2.479390354353316,
+          "unit": "mm",
+          "fraction_of_prior": 0.49587807087066316
+        },
+        "shift y": {
+          "std": 2.291818149212373,
+          "unit": "mm",
+          "fraction_of_prior": 0.45836362984247453
+        },
+        "shift z": {
+          "std": 4.237775326147892,
+          "unit": "mm",
+          "fraction_of_prior": 0.8475550652295784
+        },
+        "turn x": {
+          "std": 0.35565597899199286,
+          "unit": "deg",
+          "fraction_of_prior": 0.5080799699885612
+        },
+        "turn y": {
+          "std": 0.053004784218138874,
+          "unit": "deg",
+          "fraction_of_prior": 0.07572112031162696
+        },
+        "turn z": {
+          "std": 0.1852017262729534,
+          "unit": "deg",
+          "fraction_of_prior": 0.2645738946756477
+        }
+      },
+      "hold + second squeeze": {
+        "shift x": {
+          "std": 0.5543115965949688,
+          "unit": "mm",
+          "fraction_of_prior": 0.11086231931899375
+        },
+        "shift y": {
+          "std": 0.7365012032288383,
+          "unit": "mm",
+          "fraction_of_prior": 0.14730024064576763
+        },
+        "shift z": {
+          "std": 1.1389531057324869,
+          "unit": "mm",
+          "fraction_of_prior": 0.22779062114649737
+        },
+        "turn x": {
+          "std": 0.08403981686856658,
+          "unit": "deg",
+          "fraction_of_prior": 0.1200568812408094
+        },
+        "turn y": {
+          "std": 0.01744456185030518,
+          "unit": "deg",
+          "fraction_of_prior": 0.024920802643293116
+        },
+        "turn z": {
+          "std": 0.049046224676876894,
+          "unit": "deg",
+          "fraction_of_prior": 0.07006603525268128
+        }
+      },
+      "all probing moves": {
+        "shift x": {
+          "std": 0.0904077165208554,
+          "unit": "mm",
+          "fraction_of_prior": 0.01808154330417108
+        },
+        "shift y": {
+          "std": 0.13630655923350332,
+          "unit": "mm",
+          "fraction_of_prior": 0.027261311846700664
+        },
+        "shift z": {
+          "std": 0.10594202747329608,
+          "unit": "mm",
+          "fraction_of_prior": 0.021188405494659217
+        },
+        "turn x": {
+          "std": 0.016562756593695573,
+          "unit": "deg",
+          "fraction_of_prior": 0.023661080848136534
+        },
+        "turn y": {
+          "std": 0.00666486671216732,
+          "unit": "deg",
+          "fraction_of_prior": 0.00952123816023903
+        },
+        "turn z": {
+          "std": 0.007461232120188611,
+          "unit": "deg",
+          "fraction_of_prior": 0.010658903028840873
+        }
+      }
+    },
+    "add-on, fine": {
+      "one steady hold": {
+        "shift x": {
+          "std": 1.6827611294374851,
+          "unit": "mm",
+          "fraction_of_prior": 0.336552225887497
+        },
+        "shift y": {
+          "std": 1.5572999268617862,
+          "unit": "mm",
+          "fraction_of_prior": 0.31145998537235725
+        },
+        "shift z": {
+          "std": 4.220704015913383,
+          "unit": "mm",
+          "fraction_of_prior": 0.8441408031826766
+        },
+        "turn x": {
+          "std": 0.3502768842681518,
+          "unit": "deg",
+          "fraction_of_prior": 0.5003955489545026
+        },
+        "turn y": {
+          "std": 0.03310888094320121,
+          "unit": "deg",
+          "fraction_of_prior": 0.047298401347430304
+        },
+        "turn z": {
+          "std": 0.127620527899173,
+          "unit": "deg",
+          "fraction_of_prior": 0.18231503985596142
+        }
+      },
+      "hold + second squeeze": {
+        "shift x": {
+          "std": 0.12439105361649791,
+          "unit": "mm",
+          "fraction_of_prior": 0.02487821072329958
+        },
+        "shift y": {
+          "std": 0.1651368624146018,
+          "unit": "mm",
+          "fraction_of_prior": 0.033027372482920356
+        },
+        "shift z": {
+          "std": 0.2784488180887958,
+          "unit": "mm",
+          "fraction_of_prior": 0.05568976361775916
+        },
+        "turn x": {
+          "std": 0.020432918847875174,
+          "unit": "deg",
+          "fraction_of_prior": 0.029189884068393106
+        },
+        "turn y": {
+          "std": 0.0040569401899226715,
+          "unit": "deg",
+          "fraction_of_prior": 0.005795628842746674
+        },
+        "turn z": {
+          "std": 0.011073458241596158,
+          "unit": "deg",
+          "fraction_of_prior": 0.015819226059423083
+        }
+      },
+      "all probing moves": {
+        "shift x": {
+          "std": 0.021354368169550317,
+          "unit": "mm",
+          "fraction_of_prior": 0.004270873633910063
+        },
+        "shift y": {
+          "std": 0.030360143888257293,
+          "unit": "mm",
+          "fraction_of_prior": 0.006072028777651459
+        },
+        "shift z": {
+          "std": 0.023822695657776387,
+          "unit": "mm",
+          "fraction_of_prior": 0.004764539131555277
+        },
+        "turn x": {
+          "std": 0.0037209849623082904,
+          "unit": "deg",
+          "fraction_of_prior": 0.005315692803297557
+        },
+        "turn y": {
+          "std": 0.0016356523779287883,
+          "unit": "deg",
+          "fraction_of_prior": 0.0023366462541839833
+        },
+        "turn z": {
+          "std": 0.0017391857880903383,
+          "unit": "deg",
+          "fraction_of_prior": 0.0024845511258433407
+        }
+      }
+    }
+  },
+  "nonlinear_fraction": 0.3609353528863977,
+  "assumed_prior_std": {
+    "shift x": [
+      5.0,
+      "mm"
+    ],
+    "shift y": [
+      5.0,
+      "mm"
+    ],
+    "shift z": [
+      5.0,
+      "mm"
+    ],
+    "turn x": [
+      0.7,
+      "deg"
+    ],
+    "turn y": [
+      0.7,
+      "deg"
+    ],
+    "turn z": [
+      0.7,
+      "deg"
+    ],
+    "pad friction": [
+      0.1,
+      "mu"
+    ],
+    "servo stiffness": [
+      10.0,
+      "%"
+    ],
+    "contact softness": [
+      20.0,
+      "%"
+    ],
+    "part position x": [
+      3.0,
+      "mm"
+    ],
+    "part position y": [
+      3.0,
+      "mm"
+    ],
+    "part yaw": [
+      1.0,
+      "deg"
+    ]
+  },
+  "sensor_noise_std": {
+    "UR10e built-in": {
+      "force_N": 2.5,
+      "torque_Nm": 0.1
+    },
+    "add-on, medium": {
+      "force_N": 0.5,
+      "torque_Nm": 0.02
+    },
+    "add-on, fine": {
+      "force_N": 0.1,
+      "torque_Nm": 0.005
+    }
+  }
+}

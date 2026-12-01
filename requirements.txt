@@ -1,0 +1,10 @@
+# Python packages for the offline tools, tests and the Grip Health Check.
+# These are the versions the repository was tested with (Python 3.12).
+# ROS 2 Jazzy provides xacro and ur_description; see the README.
+mujoco==3.10.0
+numpy==2.5.1
+scipy==1.18.0
+torch==2.13.0
+PyYAML==6.0.3
+Pillow==12.3.0
+pytest==9.2.0

@@ -1,0 +1,36 @@
+# colcon / ROS 2 build artifacts
+build/
+install/
+log/
+tools/build/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local backups
+_archive/
+
+# MuJoCo warnings and the figures stage scripts leave beside themselves
+# (the copies under results/ are kept)
+MUJOCO_LOG.TXT
+scripts/**/*.png
+
+# Logs from tools/sim_check (its report and pictures are kept)
+results/sim_check/*.log
+
+# Experiment data and logs
+data/raw/
+*.bag
+*.mcap
+
+# Isaac Sim / USD caches
+*.usd.cache
+.thumbs/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

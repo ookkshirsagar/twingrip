@@ -1,0 +1,151 @@
+{
+  "stage": "stage2",
+  "name": "independent_control_test",
+  "generated_utc": "2026-12-01T15:39:05.058622+00:00",
+  "overall_pass": true,
+  "cube_center": [
+    0.0,
+    -0.7,
+    0.9099999999999999
+  ],
+  "targets": {
+    "left": {
+      "target_position": [
+        -0.10186691974045638,
+        -0.5902971633564316,
+        0.9005968997162654
+      ],
+      "approach_direction": [
+        0.6791127982697092,
+        -0.731352244290456,
+        0.06268733522489617
+      ],
+      "ik_residual": 1.3452205436486759e-10
+    },
+    "right": {
+      "target_position": [
+        0.10186691974045638,
+        -0.5902971633564316,
+        0.9005968997162654
+      ],
+      "approach_direction": [
+        -0.6791127982697092,
+        -0.731352244290456,
+        0.06268733522489617
+      ],
+      "ik_residual": 1.550448395261677e-09
+    }
+  },
+  "trajectory_durations_s": {
+    "left": 2.0,
+    "right": 2.0
+  },
+  "synchronization_error_s": 0.0,
+  "per_joint": {
+    "left_shoulder_pan_joint": {
+      "max_tracking_error_deg": 0.8123585280577409,
+      "rms_tracking_error_deg": 0.46109909379484454,
+      "max_velocity_deg_s": 25.737021260444454,
+      "velocity_limit_deg_s": 119.99999999999999,
+      "velocity_within_limit": true
+    },
+    "left_shoulder_lift_joint": {
+      "max_tracking_error_deg": 1.087999949658385,
+      "rms_tracking_error_deg": 0.6225783373610988,
+      "max_velocity_deg_s": 35.01829876970435,
+      "velocity_limit_deg_s": 119.99999999999999,
+      "velocity_within_limit": true
+    },
+    "left_elbow_joint": {
+      "max_tracking_error_deg": 0.7544430924356362,
+      "rms_tracking_error_deg": 0.4297435869873969,
+      "max_velocity_deg_s": 23.835521920131935,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "left_wrist_1_joint": {
+      "max_tracking_error_deg": 0.6097940121455078,
+      "rms_tracking_error_deg": 0.3473226605305856,
+      "max_velocity_deg_s": 22.30831472119793,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "left_wrist_2_joint": {
+      "max_tracking_error_deg": 1.9013947349298028,
+      "rms_tracking_error_deg": 1.0845959566438317,
+      "max_velocity_deg_s": 70.04089396089786,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "left_wrist_3_joint": {
+      "max_tracking_error_deg": 0.024795807382210155,
+      "rms_tracking_error_deg": 0.014148360741403115,
+      "max_velocity_deg_s": 0.9135174957373605,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "right_shoulder_pan_joint": {
+      "max_tracking_error_deg": 0.8122544159304557,
+      "rms_tracking_error_deg": 0.46107799680037637,
+      "max_velocity_deg_s": 25.737196272594158,
+      "velocity_limit_deg_s": 119.99999999999999,
+      "velocity_within_limit": true
+    },
+    "right_shoulder_lift_joint": {
+      "max_tracking_error_deg": 1.0795953627588237,
+      "rms_tracking_error_deg": 0.6177691080648352,
+      "max_velocity_deg_s": 34.74821177737283,
+      "velocity_limit_deg_s": 119.99999999999999,
+      "velocity_within_limit": true
+    },
+    "right_elbow_joint": {
+      "max_tracking_error_deg": 0.754364849402809,
+      "rms_tracking_error_deg": 0.429702074857798,
+      "max_velocity_deg_s": 23.83534027070472,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "right_wrist_1_joint": {
+      "max_tracking_error_deg": 0.6024518942073741,
+      "rms_tracking_error_deg": 0.3431325399412764,
+      "max_velocity_deg_s": 22.03863258684277,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "right_wrist_2_joint": {
+      "max_tracking_error_deg": 1.9014110469627885,
+      "rms_tracking_error_deg": 1.0846052767692285,
+      "max_velocity_deg_s": 70.04091281301973,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "right_wrist_3_joint": {
+      "max_tracking_error_deg": 0.024795899495706902,
+      "rms_tracking_error_deg": 0.01414838461842937,
+      "max_velocity_deg_s": 0.913516247081512,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    }
+  },
+  "end_effector_separation": {
+    "min_distance_mm": 202.21675160573005,
+    "final_distance_mm": 203.73384072609767
+  },
+  "uncoordinated_grasp_gap": {
+    "pad_normal_dot_product": 0.07761161439576705,
+    "orientation_error_from_antiparallel_deg": 94.45129437164569,
+    "separation_error_vs_cube_size_mm": 83.73384072609768,
+    "midpoint_to_cube_center_error_mm": 110.1050897587254,
+    "note": "expected to be nontrivial by design -- this IS Stage 2's finding, not a defect: independent per-arm planning does not produce a valid pinch grasp, motivating Stage 3 (cooperative grasp establishment)."
+  },
+  "manipulability_at_final_pose": {
+    "left": {
+      "yoshikawa": 0.1956803975156408,
+      "condition_number": 5.854121588985819
+    },
+    "right": {
+      "yoshikawa": 0.19568039676535362,
+      "condition_number": 5.8541215914482665
+    }
+  }
+}

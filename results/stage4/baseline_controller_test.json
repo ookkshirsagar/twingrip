@@ -1,0 +1,233 @@
+{
+  "stage": "stage4",
+  "name": "baseline_controller_test",
+  "generated_utc": "2026-12-01T15:39:21.791737+00:00",
+  "overall_pass": true,
+  "controller": {
+    "gain": 2.0,
+    "max_linear_m_s": 0.15,
+    "max_angular_rad_s": 0.5,
+    "damping": 0.05
+  },
+  "grasp_contacts": {
+    "clean": true,
+    "violations_mm": {},
+    "allowed_max_penetration_mm": {
+      "central_table_link + cube_link": 0.745,
+      "cube_link + left_pad_link": 1.029,
+      "cube_link + right_pad_link": 1.016
+    }
+  },
+  "experiments": [
+    {
+      "name": "lift",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.08
+      ],
+      "yaw_deg": 0.0,
+      "success": true,
+      "checks": {
+        "no_forbidden_contact": true,
+        "reached_position": true,
+        "reached_orientation": true,
+        "both_pads_always_loaded": true,
+        "inside_friction_cone": true,
+        "grasp_did_not_drift": true
+      },
+      "metrics": {
+        "final_position_error_mm": 0.17726641943267193,
+        "max_position_error_mm": 29.349834784906598,
+        "final_orientation_error_deg": 0.022733730861799372,
+        "max_orientation_error_deg": 0.06874800073794819,
+        "max_grasp_drift_mm": 0.059108207591282394,
+        "settled_friction_ratio": 0.05154869642733274,
+        "peak_friction_ratio": 0.05154869642733274,
+        "mean_normal_force_N": {
+          "left": 46.80214855669375,
+          "right": 46.80376434290842
+        },
+        "min_normal_force_N": 46.27339412605547,
+        "rms_joint_speed_deg_s": 1.173174683653026,
+        "max_joint_speed_deg_s": 4.5304741921321074
+      },
+      "contacts": {
+        "clean": true,
+        "violations_mm": {},
+        "allowed_max_penetration_mm": {
+          "cube_link + left_pad_link": 0.975,
+          "cube_link + right_pad_link": 0.989
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "translation_m": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "success": true,
+      "checks": {
+        "no_forbidden_contact": true,
+        "reached_position": true,
+        "reached_orientation": true,
+        "both_pads_always_loaded": true,
+        "inside_friction_cone": true,
+        "grasp_did_not_drift": true
+      },
+      "metrics": {
+        "final_position_error_mm": 0.3094620362711717,
+        "max_position_error_mm": 44.38387582505982,
+        "final_orientation_error_deg": 0.014719776543053576,
+        "max_orientation_error_deg": 0.11535049649393643,
+        "max_grasp_drift_mm": 0.13060936341415633,
+        "settled_friction_ratio": 0.04603735645031911,
+        "peak_friction_ratio": 0.04622447978491266,
+        "mean_normal_force_N": {
+          "left": 52.30797541461163,
+          "right": 52.30962362965058
+        },
+        "min_normal_force_N": 47.61191394251381,
+        "rms_joint_speed_deg_s": 2.391201182662573,
+        "max_joint_speed_deg_s": 9.403285145984773
+      },
+      "contacts": {
+        "clean": true,
+        "violations_mm": {},
+        "allowed_max_penetration_mm": {
+          "cube_link + left_pad_link": 1.09,
+          "cube_link + right_pad_link": 1.103
+        }
+      }
+    },
+    {
+      "name": "rotation",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 25.0,
+      "success": true,
+      "checks": {
+        "no_forbidden_contact": true,
+        "reached_position": true,
+        "reached_orientation": true,
+        "both_pads_always_loaded": true,
+        "inside_friction_cone": true,
+        "grasp_did_not_drift": true
+      },
+      "metrics": {
+        "final_position_error_mm": 0.053313619557302745,
+        "max_position_error_mm": 0.14593749411091084,
+        "final_orientation_error_deg": 0.12304503147597314,
+        "max_orientation_error_deg": 9.92728086640162,
+        "max_grasp_drift_mm": 0.8705384271072107,
+        "settled_friction_ratio": 0.19582058330128155,
+        "peak_friction_ratio": 0.44054681376225313,
+        "mean_normal_force_N": {
+          "left": 51.771785850505616,
+          "right": 51.77723556897249
+        },
+        "min_normal_force_N": 47.689308880619286,
+        "rms_joint_speed_deg_s": 4.350217346033811,
+        "max_joint_speed_deg_s": 20.85946058319274
+      },
+      "contacts": {
+        "clean": true,
+        "violations_mm": {},
+        "allowed_max_penetration_mm": {
+          "cube_link + left_pad_link": 1.394,
+          "cube_link + right_pad_link": 1.647
+        }
+      }
+    },
+    {
+      "name": "combined",
+      "translation_m": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "yaw_deg": 15.0,
+      "success": true,
+      "checks": {
+        "no_forbidden_contact": true,
+        "reached_position": true,
+        "reached_orientation": true,
+        "both_pads_always_loaded": true,
+        "inside_friction_cone": true,
+        "grasp_did_not_drift": true
+      },
+      "metrics": {
+        "final_position_error_mm": 0.16092836746742842,
+        "max_position_error_mm": 29.602429387290385,
+        "final_orientation_error_deg": 0.09268498980496542,
+        "max_orientation_error_deg": 5.925862258945229,
+        "max_grasp_drift_mm": 0.5587816379095103,
+        "settled_friction_ratio": 0.08930772343057526,
+        "peak_friction_ratio": 0.1763397492085535,
+        "mean_normal_force_N": {
+          "left": 52.25286370974082,
+          "right": 52.25809099216688
+        },
+        "min_normal_force_N": 47.6385547280491,
+        "rms_joint_speed_deg_s": 3.034717057967863,
+        "max_joint_speed_deg_s": 14.030332083652722
+      },
+      "contacts": {
+        "clean": true,
+        "violations_mm": {},
+        "allowed_max_penetration_mm": {
+          "cube_link + left_pad_link": 1.144,
+          "cube_link + right_pad_link": 1.41
+        }
+      }
+    },
+    {
+      "name": "placement",
+      "translation_m": [
+        0.0,
+        0.15,
+        -0.03
+      ],
+      "yaw_deg": 0.0,
+      "success": true,
+      "checks": {
+        "no_forbidden_contact": true,
+        "reached_position": true,
+        "reached_orientation": true,
+        "both_pads_always_loaded": true,
+        "inside_friction_cone": true,
+        "grasp_did_not_drift": true
+      },
+      "metrics": {
+        "final_position_error_mm": 0.40603601400964756,
+        "max_position_error_mm": 56.59468248039391,
+        "final_orientation_error_deg": 0.014814017062879145,
+        "max_orientation_error_deg": 0.1687620283291041,
+        "max_grasp_drift_mm": 0.16454729046182218,
+        "settled_friction_ratio": 0.04604869993842848,
+        "peak_friction_ratio": 0.04613184750709501,
+        "mean_normal_force_N": {
+          "left": 52.568394010962486,
+          "right": 52.57004826607815
+        },
+        "min_normal_force_N": 47.61476990029849,
+        "rms_joint_speed_deg_s": 3.035720913883291,
+        "max_joint_speed_deg_s": 11.782546538147319
+      },
+      "contacts": {
+        "clean": true,
+        "violations_mm": {},
+        "allowed_max_penetration_mm": {
+          "cube_link + left_pad_link": 1.098,
+          "cube_link + right_pad_link": 1.111
+        }
+      }
+    }
+  ]
+}

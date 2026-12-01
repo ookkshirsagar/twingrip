@@ -1,0 +1,10 @@
+# The image build only needs src/ and colcon-defaults.yaml.
+.git
+build/
+install/
+log/
+_archive/
+results/
+docs/
+tools/build/
+**/__pycache__/

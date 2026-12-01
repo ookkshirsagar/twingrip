@@ -1,0 +1,165 @@
+{
+  "stage": "moveit_check",
+  "name": "waypoint_check",
+  "generated_utc": "2026-12-01T15:39:51.346646+00:00",
+  "overall_pass": true,
+  "engine": "MoveIt PlanningScene self-collision (FCL); cube on the table, except in the set-down moves where it starts lifted",
+  "links_with_geometry": 22,
+  "segments": {
+    "home>pre_grasp": {
+      "link_padding_m": 0.01,
+      "states": 141,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [],
+      "out_of_joint_limits": 0
+    },
+    "pre_grasp>contact": {
+      "link_padding_m": 0.0,
+      "states": 40,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [
+        [
+          "cube_link",
+          "left_mounting_plate_link"
+        ],
+        [
+          "cube_link",
+          "right_mounting_plate_link"
+        ]
+      ],
+      "out_of_joint_limits": 0
+    },
+    "contact>lifted": {
+      "link_padding_m": 0.0,
+      "states": 22,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [
+        [
+          "cube_link",
+          "left_mounting_plate_link"
+        ],
+        [
+          "cube_link",
+          "right_mounting_plate_link"
+        ]
+      ],
+      "out_of_joint_limits": 0
+    },
+    "home>left_pre_grasp": {
+      "link_padding_m": 0.01,
+      "states": 141,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [],
+      "out_of_joint_limits": 0
+    },
+    "left_pre_grasp>left_near": {
+      "link_padding_m": 0.0,
+      "states": 38,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [
+        [
+          "cube_link",
+          "left_mounting_plate_link"
+        ]
+      ],
+      "out_of_joint_limits": 0
+    },
+    "home>independent": {
+      "link_padding_m": 0.01,
+      "states": 136,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [],
+      "out_of_joint_limits": 0
+    },
+    "home>left_demo": {
+      "link_padding_m": 0.01,
+      "states": 136,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [],
+      "out_of_joint_limits": 0
+    },
+    "set_down": {
+      "link_padding_m": 0.0,
+      "states": 22,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [
+        [
+          "cube_link",
+          "left_mounting_plate_link"
+        ],
+        [
+          "cube_link",
+          "right_mounting_plate_link"
+        ]
+      ],
+      "out_of_joint_limits": 0
+    },
+    "set_down_sagged": {
+      "link_padding_m": 0.0,
+      "states": 22,
+      "states_in_collision": 0,
+      "pairs": [],
+      "pairs_at_default_padding": [
+        [
+          "cube_link",
+          "left_mounting_plate_link"
+        ],
+        [
+          "cube_link",
+          "right_mounting_plate_link"
+        ]
+      ],
+      "out_of_joint_limits": 0
+    }
+  },
+  "known_bad_grasp_colliding_pairs": [
+    [
+      "left_forearm_link",
+      "right_forearm_link",
+      0.0273255
+    ],
+    [
+      "left_forearm_link",
+      "right_wrist_1_link",
+      0.0204084
+    ],
+    [
+      "left_mounting_plate_link",
+      "right_wrist_2_link",
+      0.000488598
+    ],
+    [
+      "left_wrist_1_link",
+      "right_forearm_link",
+      0.0263178
+    ],
+    [
+      "left_wrist_2_link",
+      "right_mounting_plate_link",
+      0.00048864
+    ],
+    [
+      "left_wrist_2_link",
+      "right_wrist_3_link",
+      4.82919e-05
+    ],
+    [
+      "left_wrist_3_link",
+      "right_wrist_2_link",
+      4.82899e-05
+    ],
+    [
+      "left_wrist_3_link",
+      "right_wrist_3_link",
+      0.0337067
+    ]
+  ]
+}

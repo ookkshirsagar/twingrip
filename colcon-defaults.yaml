@@ -1,0 +1,13 @@
+# Default colcon settings inside the user workspace container (see Dockerfile).
+build:
+  # Lets files edited in the MoveIt Pro UI show up in src/ and the reverse.
+  symlink-install: true
+  mixin:
+    - ccache
+    - lld
+    - compile-commands
+    - rel-with-deb-info
+    - build-testing-on
+test:
+  event-handlers:
+    - console_direct+

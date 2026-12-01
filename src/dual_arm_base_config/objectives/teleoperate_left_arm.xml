@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<root BTCPP_format="4" main_tree_to_execute="Teleoperate Left Arm">
+  <!--
+    The shipped core "Teleoperate" objective calls Request Teleoperation
+    without overriding default_planning_group (default="manipulator") or
+    the JTC-controller ports (they default to the admittance-controller
+    naming: joint_trajectory_admittance_controller /
+    joint_trajectory_admittance_controller/follow_joint_trajectory,
+    execution_pipeline "jtac"). This SRDF has no "manipulator" group
+    (only dual_arm, left_arm, right_arm) and this cell's real controllers
+    are plain JointTrajectoryControllers (left_arm_controller /
+    right_arm_controller, execution_pipeline "jtc"), so every
+    single-group-dependent teleop input mode (waypoint buttons, joint
+    sliders) fails against the unmodified defaults: GetJointState Error
+    "Group 'manipulator' not found". This objective is that same Request
+    Teleoperation call with every one of those ports pointed at the left
+    arm instead.
+
+    Cartesian/joint jogging (PoseJog/JointJog) are unaffected by this fix:
+    those read planning_groups/controllers off the global blackboard,
+    populated straight from config/moveit/pose_jog.yaml and joint_jog.yaml
+    (already listing both arms and their VFC/JVC controllers), not from
+    any port on this SubTree.
+  -->
+  <BehaviorTree
+    ID="Teleoperate Left Arm"
+    _description="Teleoperation (waypoint buttons, joint sliders, interactive marker, and jogging) scoped to the left arm: works around this cell's SRDF having no group named 'manipulator', which is what the shipped core Teleoperate objective assumes."
+  >
+    <SubTree
+      ID="Request Teleoperation"
+      enable_user_interaction="false"
+      user_interaction_prompt=""
+      initial_teleop_mode="3"
+      require_user_approval="{require_user_approval}"
+      default_planning_group="left_arm"
+      default_ik_frame="left_contact_frame"
+      joint_trajectory_controller_name="left_arm_controller"
+      controller_action_server="/left_arm_controller/follow_joint_trajectory"
+      execution_pipeline="jtc"
+    />
+  </BehaviorTree>
+  <TreeNodesModel>
+    <SubTree ID="Teleoperate Left Arm">
+      <MetadataFields>
+        <Metadata subcategory="Dual-Arm Cell" />
+        <Metadata runnable="true" />
+      </MetadataFields>
+      <input_port name="require_user_approval" default="true" type="bool">
+        Whether trajectory previews from Interactive Marker teleop must be
+        approved before execution. Set to false to skip the approval prompt.
+      </input_port>
+    </SubTree>
+  </TreeNodesModel>
+</root>

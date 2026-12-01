@@ -1,0 +1,9 @@
+services:
+  base: {}
+  runtime: {}
+  drivers:
+    volumes:
+      - /dev:/dev
+  dev:
+    volumes:
+      - /dev:/dev

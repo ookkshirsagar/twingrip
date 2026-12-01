@@ -1,0 +1,10 @@
+# Flat, unprefixed initial-position map for ur_description's
+# ur_joint_control_description / ur_ros2_control macros (right arm).
+# Derived from home_pose.yaml -- keep numerically identical to the
+# right_* values there if the home pose ever changes.
+shoulder_pan_joint: -2.3599644013766525
+shoulder_lift_joint: -1.573309600917768
+elbow_joint: -1.5707963267948966
+wrist_1_joint: -1.573309600917768
+wrist_2_joint: 0.0
+wrist_3_joint: 0.0

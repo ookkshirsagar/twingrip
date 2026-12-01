@@ -1,0 +1,54 @@
+###############################################################
+#
+#  MuJoCo physics-simulation MoveIt Pro configuration for the dual-arm
+#  UR10e cooperative manipulation cell. Inherits moveit_params/objectives/
+#  ros2_control from dual_arm_base_config; only `hardware` is fully
+#  re-specified here (not partially overridden) since config.yaml's
+#  inheritance combines LIST fields like urdf_params by concatenation, not
+#  replacement -- partially overriding it risked duplicate/conflicting
+#  ros2_control_hardware xacro args between base (mock) and this (mujoco).
+#
+###############################################################
+
+based_on_package: "dual_arm_base_config"
+
+# runtime_launch_file inherits unchanged from dual_arm_base_config (config.yaml
+# inheritance merges scalar/dict keys; only LIST fields like urdf_params get
+# concatenated) -- no need to repeat it here.
+
+hardware:
+  # `simulated: true` removed for 10.0 -- see dual_arm_base_config's config.yaml
+  # for why no use_fake_hardware replacement was needed.
+  launch_control_node: True
+  launch_robot_state_publisher: True
+
+  robot_description:
+    urdf:
+      package: "dual_arm_description"
+      path: "urdf/dual_arm_cell.urdf.xacro"
+    srdf:
+      package: "dual_arm_base_config"
+      path: "config/moveit/dual_arm_cell.srdf"
+    urdf_params:
+      - ur_type: "ur10e"
+      - ros2_control_hardware: "mujoco"
+      - mujoco_model: "description/mujoco/scene.xml"
+      - mujoco_model_package: "dual_arm_sim_config"
+      # Bring-up milestone (physical mesh geometry, home pose, self-
+      # collision fixes) is done and verified -- switched back to
+      # MoveIt Pro's own convention (false in committed configs) now that
+      # the robot/scene are confirmed correct. The MoveIt Pro web UI's own
+      # live 3D view (sourced from the same /joint_states this physics
+      # loop publishes) is the intended way to watch the sim from here on,
+      # not a second GLFW window duplicating it.
+      - mujoco_viewer: "false"
+      # The cube hangs from world on a floating joint, so MoveIt reads its pose
+      # from the simulator's TF and plans around where it really is. (Fixed to
+      # the table, as in the mock config, it never appears to move.)
+      - cube_attachment: "free"
+
+  # Starts the node that publishes the cube's pose for the 3D view. This is a
+  # key of `hardware`, not of robot_description.
+  additional_agent_launch_file:
+    package: "dual_arm_sim_config"
+    path: "launch/free_joint_view.launch.xml"

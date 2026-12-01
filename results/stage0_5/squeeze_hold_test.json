@@ -1,0 +1,103 @@
+{
+  "stage": "stage0_5",
+  "name": "squeeze_hold_test",
+  "generated_utc": "2026-12-01T15:38:48.287701+00:00",
+  "overall_pass": true,
+  "baseline": {
+    "friction_mu": 0.6,
+    "checks_passed": true,
+    "max_penetration_settle_mm": 0.3661343417387678,
+    "max_penetration_hold_mm": 0.24497305717408702,
+    "velocity_jitter": 1.9250636336836683e-07,
+    "mean_speed_late_mm_s": 0.0018140973826422187,
+    "mean_normal_force_N": 10.041909377083684,
+    "force_std_N": 1.1852418993435287e-05,
+    "z_drop_mm": 0.0014493480481880816,
+    "slipped": false,
+    "mu_critical": 0.29307175453267137
+  },
+  "friction_sweep": [
+    {
+      "friction_mu": 0.02,
+      "max_penetration_settle_mm": 0.9585497978046147,
+      "max_penetration_hold_mm": 0.0,
+      "velocity_jitter": 3.5398743069202796,
+      "mean_speed_late_mm_s": 72305.66174162473,
+      "mean_normal_force_N": 0.0,
+      "force_std_N": 0.0,
+      "z_drop_mm": 269412.4087081472,
+      "slipped": true,
+      "mu_critical": "Infinity",
+      "predicted_hold": false,
+      "observed_hold": false,
+      "match": true
+    },
+    {
+      "friction_mu": 0.193,
+      "max_penetration_settle_mm": 0.4654052297932294,
+      "max_penetration_hold_mm": 0.0,
+      "velocity_jitter": 3.5398743069203413,
+      "mean_speed_late_mm_s": 71652.04202787418,
+      "mean_normal_force_N": 0.0,
+      "force_std_N": 0.0,
+      "z_drop_mm": 266144.3101393936,
+      "slipped": true,
+      "mu_critical": "Infinity",
+      "predicted_hold": false,
+      "observed_hold": false,
+      "match": true
+    },
+    {
+      "friction_mu": 0.293,
+      "max_penetration_settle_mm": 0.38998137832299123,
+      "max_penetration_hold_mm": 0.0,
+      "velocity_jitter": 3.5398743069202716,
+      "mean_speed_late_mm_s": 70916.37151450478,
+      "mean_normal_force_N": 0.0,
+      "force_std_N": 0.0,
+      "z_drop_mm": 262465.9575725474,
+      "slipped": true,
+      "mu_critical": "Infinity",
+      "predicted_hold": false,
+      "observed_hold": false,
+      "match": true
+    },
+    {
+      "friction_mu": 0.393,
+      "max_penetration_settle_mm": 0.36040386070534236,
+      "max_penetration_hold_mm": 0.24402980778302896,
+      "velocity_jitter": 8.130743692700026e-07,
+      "mean_speed_late_mm_s": 0.004507945490292285,
+      "mean_normal_force_N": 10.041889981358318,
+      "force_std_N": 3.468767880603943e-05,
+      "z_drop_mm": 0.0015079844917775809,
+      "slipped": false,
+      "mu_critical": 0.29307232059536215,
+      "predicted_hold": true,
+      "observed_hold": true,
+      "match": true
+    },
+    {
+      "friction_mu": 0.593,
+      "max_penetration_settle_mm": 0.3650293899750129,
+      "max_penetration_hold_mm": 0.239538578396112,
+      "velocity_jitter": 4.085500226442177e-09,
+      "mean_speed_late_mm_s": 0.0004887271178868563,
+      "mean_normal_force_N": 10.04195655324372,
+      "force_std_N": 3.917790618013111e-06,
+      "z_drop_mm": 0.0014612663800095405,
+      "slipped": false,
+      "mu_critical": 0.2930703777093481,
+      "predicted_hold": true,
+      "observed_hold": true,
+      "match": true
+    }
+  ],
+  "friction_sweep_all_matched_theory": true,
+  "physics_settings": {
+    "cone": "elliptic",
+    "noslip_iterations": 20,
+    "timestep": 0.002,
+    "integrator": "implicitfast"
+  }
+}

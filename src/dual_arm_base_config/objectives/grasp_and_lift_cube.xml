@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<root BTCPP_format="4" main_tree_to_execute="Grasp And Lift Cube">
+  <!--
+    Both pads close on opposite faces of the cube, lift it 8 cm, hold it,
+    put it back and return home. Meant for dual_arm_sim_config, where the
+    cube is a free MuJoCo body; on mock hardware only the arms move.
+
+    Moves away from the cube are planned with 1 cm link padding. The four
+    moves next to the cube are straight joint-space moves of both arms in one
+    trajectory: the mounting plates sit 7 mm from the cube there, which the
+    planning scene's default padding of zero allows.
+
+    The planning scene keeps the cube on the table while it is lifted.
+
+    Joint values live in waypoints/waypoints.yaml, generated and checked by
+    tools/generate_waypoints.py. Do not add joint numbers here.
+  -->
+  <BehaviorTree ID="Grasp And Lift Cube" _description="Both arms squeeze the cube between their pads, lift it 8 cm, hold, set it down and return home. Run in dual_arm_sim_config to see the cube move.">
+    <Control ID="Sequence" name="TopLevelSequence">
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Cell Home"
+        joint_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Grasp Standoff"
+        joint_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+      <Action
+        ID="RetrieveWaypoint"
+        waypoint_name="Grasp Contact"
+        joint_group_name="dual_arm"
+        waypoint_joint_state="{contact}"
+      />
+      <SubTree
+        ID="Interpolate to Joint State"
+        _collapsed="true"
+        target_joint_state="{contact}"
+        planning_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        execution_pipeline="jtc"
+        velocity_scale_factor="0.2"
+        acceleration_scale_factor="0.2"
+      />
+      <Action ID="WaitForDuration" delay_duration="1.0" />
+      <Action
+        ID="RetrieveWaypoint"
+        waypoint_name="Grasp Lifted"
+        joint_group_name="dual_arm"
+        waypoint_joint_state="{lifted}"
+      />
+      <SubTree
+        ID="Interpolate to Joint State"
+        _collapsed="true"
+        target_joint_state="{lifted}"
+        planning_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        execution_pipeline="jtc"
+        velocity_scale_factor="0.2"
+        acceleration_scale_factor="0.2"
+      />
+      <Action ID="WaitForDuration" delay_duration="3.0" />
+      <Action
+        ID="RetrieveWaypoint"
+        waypoint_name="Grasp Contact"
+        joint_group_name="dual_arm"
+        waypoint_joint_state="{contact}"
+      />
+      <SubTree
+        ID="Interpolate to Joint State"
+        _collapsed="true"
+        target_joint_state="{contact}"
+        planning_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        execution_pipeline="jtc"
+        velocity_scale_factor="0.2"
+        acceleration_scale_factor="0.2"
+      />
+      <Action ID="WaitForDuration" delay_duration="1.0" />
+      <Action
+        ID="RetrieveWaypoint"
+        waypoint_name="Grasp Standoff"
+        joint_group_name="dual_arm"
+        waypoint_joint_state="{standoff}"
+      />
+      <SubTree
+        ID="Interpolate to Joint State"
+        _collapsed="true"
+        target_joint_state="{standoff}"
+        planning_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        execution_pipeline="jtc"
+        velocity_scale_factor="0.2"
+        acceleration_scale_factor="0.2"
+      />
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Cell Home"
+        joint_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+    </Control>
+  </BehaviorTree>
+  <TreeNodesModel>
+    <SubTree ID="Grasp And Lift Cube">
+      <MetadataFields>
+        <Metadata runnable="true" />
+        <Metadata subcategory="Dual-Arm Cell" />
+      </MetadataFields>
+    </SubTree>
+  </TreeNodesModel>
+</root>

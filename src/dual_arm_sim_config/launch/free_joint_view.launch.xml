@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<launch>
+  <!-- Publishes the free cube's pose for display. -->
+  <node pkg="dual_arm_sim_config" exec="free_joint_view.py" name="free_joint_view" output="screen" />
+</launch>

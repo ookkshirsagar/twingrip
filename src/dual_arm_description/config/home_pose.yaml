@@ -1,0 +1,40 @@
+# Explicit home pose for the dual-arm cell (Stage 0 baseline), used as the
+# joint_state_publisher_gui "zeros" default instead of range-centering, so
+# the cell always starts in the same known pose.
+#
+# Right arm derived via genuine numeric IK (scipy least_squares against
+# live FK, not hand-tuned/guessed) to be the exact mirror of the left arm's
+# tool0 pose across the world x=0 plane. Per-joint relationship (NOT a
+# uniform negation -- verified empirically):
+#   shoulder_pan : right = -pi - left   (NOT simply -left)
+#   shoulder_lift: right = left          (same sign)
+#   elbow        : right = -left         (opposite sign -- genuinely mirrored bend)
+#   wrist_1      : right = left          (same sign)
+#   wrist_2      : right = left          (same sign, both 0 here)
+#   wrist_3      : right = left          (same sign, both 0 here)
+#
+# This exact configuration sits at a wrist singularity (wrist_2=0 aligns
+# the wrist_1/wrist_3 axes), so it lands ~5mm / ~0.6deg short of a
+# machine-exact mirror rather than dead-on zero; a fully-polished
+# zero-residual solution exists nearby but is less interpretable, so this
+# clean form was kept as the answer.
+#
+# Single source of truth: scripts/verify_stage0.py checks these values
+# against the UR10e's real joint limits, so keep this file authoritative
+# rather than duplicating values elsewhere.
+
+/**:
+  ros__parameters:
+    zeros:
+      left_shoulder_pan_joint: -0.7816282522131406
+      left_shoulder_lift_joint: -1.573309600917768
+      left_elbow_joint: 1.5707963267948966
+      left_wrist_1_joint: -1.573309600917768
+      left_wrist_2_joint: 0.0
+      left_wrist_3_joint: 0.0
+      right_shoulder_pan_joint: -2.3599644013766525
+      right_shoulder_lift_joint: -1.573309600917768
+      right_elbow_joint: -1.5707963267948966
+      right_wrist_1_joint: -1.573309600917768
+      right_wrist_2_joint: 0.0
+      right_wrist_3_joint: 0.0

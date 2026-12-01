@@ -1,0 +1,78 @@
+# MoveIt joint limits for the dual-arm cell. Position/velocity/effort taken
+# directly from ur_description's real UR10e joint_limits.yaml (same values
+# verified against in scripts/verify_stage0.py); acceleration limits are
+# not publicly documented for the UR10e (same caveat ur_description itself
+# notes for the UR5e), so a conservative 30 deg/s^2 is used uniformly,
+# matching the convention in the local picknik_ur_base_config reference.
+joint_limits:
+  left_shoulder_pan_joint: &shoulder_pan_limits
+    has_acceleration_limits: true
+    has_effort_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: !degrees 30.0
+    max_effort: 330.0
+    max_position: !degrees 360.0
+    max_velocity: !degrees 120.0
+    min_position: !degrees -360.0
+  right_shoulder_pan_joint: *shoulder_pan_limits
+
+  left_shoulder_lift_joint: &shoulder_lift_limits
+    has_acceleration_limits: true
+    has_effort_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: !degrees 30.0
+    max_effort: 330.0
+    max_position: !degrees 360.0
+    max_velocity: !degrees 120.0
+    min_position: !degrees -360.0
+  right_shoulder_lift_joint: *shoulder_lift_limits
+
+  left_elbow_joint: &elbow_limits
+    has_acceleration_limits: true
+    has_effort_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: !degrees 30.0
+    max_effort: 150.0
+    max_position: !degrees 180.0
+    max_velocity: !degrees 180.0
+    min_position: !degrees -180.0
+  right_elbow_joint: *elbow_limits
+
+  left_wrist_1_joint: &wrist_1_limits
+    has_acceleration_limits: true
+    has_effort_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: !degrees 30.0
+    max_effort: 54.0
+    max_position: !degrees 360.0
+    max_velocity: !degrees 180.0
+    min_position: !degrees -360.0
+  right_wrist_1_joint: *wrist_1_limits
+
+  left_wrist_2_joint: &wrist_2_limits
+    has_acceleration_limits: true
+    has_effort_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: !degrees 30.0
+    max_effort: 54.0
+    max_position: !degrees 360.0
+    max_velocity: !degrees 180.0
+    min_position: !degrees -360.0
+  right_wrist_2_joint: *wrist_2_limits
+
+  left_wrist_3_joint: &wrist_3_limits
+    has_acceleration_limits: true
+    has_effort_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: !degrees 30.0
+    max_effort: 54.0
+    max_position: !degrees 360.0
+    max_velocity: !degrees 180.0
+    min_position: !degrees -360.0
+  right_wrist_3_joint: *wrist_3_limits

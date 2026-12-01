@@ -1,0 +1,57 @@
+{
+  "stage": "stage3",
+  "name": "cooperative_grasp_test",
+  "generated_utc": "2026-12-01T15:39:09.255788+00:00",
+  "overall_pass": true,
+  "checks": {
+    "no_forbidden_contact": true,
+    "reached_lift_height": true,
+    "cube_stayed_upright": true,
+    "pads_stayed_coordinated": true,
+    "both_pads_loaded": true,
+    "inside_friction_cone": true,
+    "placed_back": true,
+    "within_velocity_limits": true
+  },
+  "metrics": {
+    "lift_height_mm": 79.47429090355152,
+    "lift_target_mm": 80.0,
+    "max_cube_tilt_deg": 0.5099636608932384,
+    "pad_separation_std_mm": 1.335465380784903e-05,
+    "normal_force_N": {
+      "left": {
+        "mean": 47.8709337866316,
+        "min": 47.87053046879981
+      },
+      "right": {
+        "mean": 47.872370601191804,
+        "min": 47.87203055956424
+      }
+    },
+    "minimum_force_to_hold_per_pad_N": 2.4525,
+    "max_friction_ratio": 0.04750171376006791,
+    "friction_mu": 0.6,
+    "placement_error_mm": 0.12837418197542708,
+    "max_tracking_error_deg": 0.9409673487575398,
+    "max_speed_fraction_of_limit": 0.2490946308993104,
+    "phase_durations_s": {
+      "approach": 2.5,
+      "close": 1.5,
+      "hold_contact": 1.0,
+      "lift": 2.0,
+      "hold_lifted": 3.0,
+      "lower": 2.0,
+      "release": 1.5,
+      "return": 2.5
+    }
+  },
+  "contacts": {
+    "clean": true,
+    "violations_mm": {},
+    "allowed_max_penetration_mm": {
+      "central_table_link + cube_link": 0.745,
+      "cube_link + right_pad_link": 1.079,
+      "cube_link + left_pad_link": 1.07
+    }
+  }
+}

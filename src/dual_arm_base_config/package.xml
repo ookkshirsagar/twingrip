@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<package format="3">
+  <name>dual_arm_base_config</name>
+  <version>0.0.1</version>
+  <description>
+    Base (mock hardware) MoveIt Pro configuration for the dual-arm UR10e
+    cooperative manipulation cell. See the repository README.
+  </description>
+
+  <maintainer email="ookkshirsagar@gmail.com">Omkar Chandrakant Kshirsagar</maintainer>
+  <license>Apache-2.0</license>
+  <author email="ookkshirsagar@gmail.com">Omkar Chandrakant Kshirsagar</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>dual_arm_description</exec_depend>
+  <exec_depend>ur_description</exec_depend>
+  <exec_depend>moveit_pro_behavior</exec_depend>
+  <exec_depend>moveit_studio_agent</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

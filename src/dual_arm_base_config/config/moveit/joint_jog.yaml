@@ -1,0 +1,8 @@
+# Planning groups to use in JointJog, and their corresponding JVC
+# (joint_velocity_controller) controllers -- see
+# config/control/dual_arm.ros2_control.yaml for the controller
+# declarations, adapted from moveit_pro_example_ws's multi_arm_sim
+# reference. The number of elements in planning_groups and controllers
+# must match.
+planning_groups: ['left_arm', 'right_arm']
+controllers: ['left_joint_velocity_controller', 'right_joint_velocity_controller']

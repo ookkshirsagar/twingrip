@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+
+  <!--
+    Custom compliant flat-pad end effector (see PROJECT_SPEC.md sec. 4).
+    Mounting plate + flat contact pad, bolted to the arm's tool0 flange.
+    Exposes "${prefix}contact_frame" at the outward pad face center: this
+    is the frame every contact-force / friction-cone measurement in the
+    logging spec (sec. 19) and grasp-force controller (sec. 4) should be
+    expressed in.
+
+    Friction coefficient, contact stiffness/damping and contact area are
+    physics-engine material properties, not URDF geometry: they get
+    configured on this same pad geometry in Isaac Sim (Stage 0.5), not here.
+
+    parent        : link this end effector is bolted to (normally "..._tool0")
+    *origin        : mounting offset relative to parent (normally identity)
+  -->
+  <xacro:macro name="flat_pad_end_effector"
+                params="prefix parent *origin
+                        plate_length=0.08 plate_width=0.08 plate_thickness=0.015
+                        pad_length=0.06 pad_width=0.06 pad_thickness=0.01">
+
+    <joint name="${prefix}mounting_plate_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}mounting_plate_link"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+
+    <link name="${prefix}mounting_plate_link">
+      <visual>
+        <origin xyz="0 0 ${plate_thickness / 2}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${plate_length} ${plate_width} ${plate_thickness}"/>
+        </geometry>
+        <material name="ee_plate_grey">
+          <color rgba="0.5 0.5 0.5 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${plate_thickness / 2}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${plate_length} ${plate_width} ${plate_thickness}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.3"/>
+        <origin xyz="0 0 ${plate_thickness / 2}" rpy="0 0 0"/>
+        <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}pad_joint" type="fixed">
+      <parent link="${prefix}mounting_plate_link"/>
+      <child link="${prefix}pad_link"/>
+      <origin xyz="0 0 ${plate_thickness}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}pad_link">
+      <visual>
+        <origin xyz="0 0 ${pad_thickness / 2}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${pad_length} ${pad_width} ${pad_thickness}"/>
+        </geometry>
+        <material name="ee_pad_black">
+          <color rgba="0.1 0.1 0.1 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${pad_thickness / 2}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${pad_length} ${pad_width} ${pad_thickness}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.05"/>
+        <origin xyz="0 0 ${pad_thickness / 2}" rpy="0 0 0"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+
+    <!-- Contact reference frame: outward face of the pad, where it meets the object -->
+    <link name="${prefix}contact_frame"/>
+    <joint name="${prefix}contact_frame_joint" type="fixed">
+      <parent link="${prefix}pad_link"/>
+      <child link="${prefix}contact_frame"/>
+      <origin xyz="0 0 ${pad_thickness}" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+</robot>

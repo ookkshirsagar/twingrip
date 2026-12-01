@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<root BTCPP_format="4" main_tree_to_execute="Left Arm Reach Cube">
+  <!--
+    The left arm approaches the cube until its pad is 5 mm from the face,
+    then backs out. The right arm is not commanded. The wrist 3 joint stays
+    at zero throughout.
+
+    Joint values live in waypoints/waypoints.yaml, generated and checked by
+    tools/generate_waypoints.py. Do not add joint numbers here.
+  -->
+  <BehaviorTree ID="Left Arm Reach Cube" _description="Left arm reaches to 5 mm from the cube face and returns. The right arm stays at home.">
+    <Control ID="Sequence" name="TopLevelSequence">
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Cell Home"
+        joint_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Left Reach Standoff"
+        joint_group_name="left_arm"
+        controller_names="left_arm_controller"
+        controller_action_server="/left_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+      <Action
+        ID="RetrieveWaypoint"
+        waypoint_name="Left Reach Near"
+        joint_group_name="left_arm"
+        waypoint_joint_state="{near}"
+      />
+      <SubTree
+        ID="Interpolate to Joint State"
+        _collapsed="true"
+        target_joint_state="{near}"
+        planning_group_name="left_arm"
+        controller_names="left_arm_controller"
+        controller_action_server="/left_arm_controller/follow_joint_trajectory"
+        execution_pipeline="jtc"
+        velocity_scale_factor="0.2"
+        acceleration_scale_factor="0.2"
+      />
+      <Action ID="WaitForDuration" delay_duration="1.0" />
+      <Action
+        ID="RetrieveWaypoint"
+        waypoint_name="Left Reach Standoff"
+        joint_group_name="left_arm"
+        waypoint_joint_state="{standoff}"
+      />
+      <SubTree
+        ID="Interpolate to Joint State"
+        _collapsed="true"
+        target_joint_state="{standoff}"
+        planning_group_name="left_arm"
+        controller_names="left_arm_controller"
+        controller_action_server="/left_arm_controller/follow_joint_trajectory"
+        execution_pipeline="jtc"
+        velocity_scale_factor="0.2"
+        acceleration_scale_factor="0.2"
+      />
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Cell Home"
+        joint_group_name="left_arm"
+        controller_names="left_arm_controller"
+        controller_action_server="/left_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+    </Control>
+  </BehaviorTree>
+  <TreeNodesModel>
+    <SubTree ID="Left Arm Reach Cube">
+      <MetadataFields>
+        <Metadata runnable="true" />
+        <Metadata subcategory="Dual-Arm Cell" />
+      </MetadataFields>
+    </SubTree>
+  </TreeNodesModel>
+</root>

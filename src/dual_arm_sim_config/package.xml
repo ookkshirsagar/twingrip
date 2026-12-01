@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<package format="3">
+  <name>dual_arm_sim_config</name>
+  <version>0.0.1</version>
+  <description>
+    MuJoCo physics-simulation MoveIt Pro configuration for the dual-arm
+    UR10e cooperative manipulation cell (inherits from dual_arm_base_config).
+    See the repository README.
+  </description>
+
+  <maintainer email="ookkshirsagar@gmail.com">Omkar Chandrakant Kshirsagar</maintainer>
+  <license>Apache-2.0</license>
+  <author email="ookkshirsagar@gmail.com">Omkar Chandrakant Kshirsagar</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>dual_arm_base_config</exec_depend>
+  <exec_depend>dual_arm_description</exec_depend>
+  <exec_depend>ur_description</exec_depend>
+  <exec_depend>picknik_mujoco_ros</exec_depend>
+  <exec_depend>moveit_pro_behavior</exec_depend>
+  <exec_depend>moveit_studio_agent</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

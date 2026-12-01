@@ -1,0 +1,83 @@
+{
+  "stage": "stage1",
+  "name": "trajectory_execution_test",
+  "generated_utc": "2026-12-01T15:39:03.795771+00:00",
+  "overall_pass": true,
+  "n_waypoints": 4,
+  "segment_durations_s": [
+    2.0,
+    2.3210095867568072,
+    2.0
+  ],
+  "total_duration_s": 6.322,
+  "timestep_s": 0.002,
+  "per_joint": {
+    "left_shoulder_pan_joint": {
+      "max_tracking_error_deg": 1.570940866943604,
+      "rms_tracking_error_deg": 0.7750339807036295,
+      "max_velocity_deg_s": 50.86326442761263,
+      "velocity_limit_deg_s": 119.99999999999999,
+      "velocity_within_limit": true
+    },
+    "left_shoulder_lift_joint": {
+      "max_tracking_error_deg": 1.5980842319915374,
+      "rms_tracking_error_deg": 0.7759557956567454,
+      "max_velocity_deg_s": 50.91011085315405,
+      "velocity_limit_deg_s": 119.99999999999999,
+      "velocity_within_limit": true
+    },
+    "left_elbow_joint": {
+      "max_tracking_error_deg": 1.1689106818279813,
+      "rms_tracking_error_deg": 0.564264122074629,
+      "max_velocity_deg_s": 36.95761171524907,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "left_wrist_1_joint": {
+      "max_tracking_error_deg": 1.3866397952556464,
+      "rms_tracking_error_deg": 0.6908172013754358,
+      "max_velocity_deg_s": 50.836450757592644,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "left_wrist_2_joint": {
+      "max_tracking_error_deg": 2.764332853448511,
+      "rms_tracking_error_deg": 1.344268010530049,
+      "max_velocity_deg_s": 101.66739686083228,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    },
+    "left_wrist_3_joint": {
+      "max_tracking_error_deg": 4.394285621416502,
+      "rms_tracking_error_deg": 2.14255818256825,
+      "max_velocity_deg_s": 161.75083202590884,
+      "velocity_limit_deg_s": 180.0,
+      "velocity_within_limit": true
+    }
+  },
+  "cartesian_tracking": {
+    "max_position_error_mm": 36.17105119516186,
+    "rms_position_error_mm": 17.748596552915167,
+    "max_orientation_error_deg": 5.71829715725857,
+    "rms_orientation_error_deg": 2.6579530922970034,
+    "checks_passed": true
+  },
+  "right_arm_isolation": {
+    "deviation_from_home_mm": 0.0,
+    "checks_passed": true
+  },
+  "gains": {
+    "LARGE": {
+      "kp": 12000.0,
+      "kv": 300.0,
+      "damping": 100.0,
+      "armature": 0.2
+    },
+    "SMALL": {
+      "kp": 2400.0,
+      "kv": 60.0,
+      "damping": 10.0,
+      "armature": 0.05
+    }
+  }
+}

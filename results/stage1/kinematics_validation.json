@@ -1,0 +1,86 @@
+{
+  "stage": "stage1",
+  "name": "kinematics_validation",
+  "generated_utc": "2026-12-01T15:39:01.859712+00:00",
+  "overall_pass": true,
+  "checks_passed": {
+    "fk": true,
+    "jacobian": true,
+    "manipulability": true,
+    "ik": true,
+    "joint_limits": true
+  },
+  "metrics": {
+    "fk": {
+      "n_configs": 9,
+      "n_tf_lookup_failed": 0,
+      "max_position_error_mm": 1.1447282359412103e-12,
+      "max_orientation_error_deg": 6.668566405823589e-14
+    },
+    "jacobian": {
+      "n_configs": 9,
+      "finite_diff_eps": 1e-06,
+      "max_linear_error": 5.660800751483563e-07,
+      "max_angular_error": 7.37818695029091e-10
+    },
+    "manipulability": {
+      "n_generic_configs": 20,
+      "generic_yoshikawa_median": 0.10182654009280151,
+      "generic_condition_number_median": 10.708016234495975,
+      "singular_configs": {
+        "wrist_singularity": {
+          "description": "wrist singularity (wrist_2=0, this project's own home pose)",
+          "yoshikawa": 8.236557123173781e-18,
+          "condition_number": "Infinity",
+          "flagged_as_singular": true
+        },
+        "elbow_extended": {
+          "description": "elbow fully extended (elbow~0)",
+          "yoshikawa": 2.7118137997838493e-22,
+          "condition_number": "Infinity",
+          "flagged_as_singular": true
+        }
+      }
+    },
+    "ik": {
+      "n_targets": 6,
+      "n_converged": 6,
+      "max_residual": 8.317718052113268e-16
+    },
+    "joint_limits": {
+      "per_joint": {
+        "left_shoulder_pan_joint": {
+          "min_position": -6.283185307179586,
+          "max_position": 6.283185307179586,
+          "checks_passed": true
+        },
+        "left_shoulder_lift_joint": {
+          "min_position": -6.283185307179586,
+          "max_position": 6.283185307179586,
+          "checks_passed": true
+        },
+        "left_elbow_joint": {
+          "min_position": -3.141592653589793,
+          "max_position": 3.141592653589793,
+          "checks_passed": true
+        },
+        "left_wrist_1_joint": {
+          "min_position": -6.283185307179586,
+          "max_position": 6.283185307179586,
+          "checks_passed": true
+        },
+        "left_wrist_2_joint": {
+          "min_position": -6.283185307179586,
+          "max_position": 6.283185307179586,
+          "checks_passed": true
+        },
+        "left_wrist_3_joint": {
+          "min_position": -6.283185307179586,
+          "max_position": 6.283185307179586,
+          "checks_passed": true
+        }
+      }
+    }
+  },
+  "n_fk_test_configs": 9
+}

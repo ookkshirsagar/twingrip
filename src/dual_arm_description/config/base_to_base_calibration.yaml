@@ -1,0 +1,38 @@
+# Base-to-base extrinsic calibration record (PROJECT_SPEC.md Stage 0 /
+# limitations sec. 21).
+#
+# The two UR10e bases are on physically separate tables with independent
+# mounts -- the whole premise of Stage 5's kinematic-aware coordination is
+# that they are NOT rigidly co-located on one platform. This transform is
+# therefore treated here as a *calibrated* quantity, not an assumed one,
+# even though in this simulation it is exactly recoverable from the URDF
+# (ground truth). A real deployment would replace this file's values with
+# the output of an actual extrinsic calibration procedure (e.g. a shared
+# fiducial observed from both arms' wrist cameras, or a touch-probe
+# routine) and would inherit that procedure's error into everything
+# downstream -- see sec. 21 of the spec.
+#
+# Source: TF lookup on the running dual_arm_cell (world frame, xacro mount
+# origins in dual_arm_cell.urdf.xacro), captured 2026-08-23. Regenerate
+# with `ros2 run tf2_ros tf2_echo left_base_link right_base_link` (or the
+# query script used to produce this file) if the cell layout changes.
+
+frame_left: left_base_link
+frame_right: right_base_link
+
+# world -> left_base_link
+world_T_left_base:
+  translation: {x: -0.65, y: 0.0, z: 0.85}
+  rpy_rad: {roll: 0.0, pitch: 0.0, yaw: -0.7853981633974485}   # -45 deg
+
+# world -> right_base_link
+world_T_right_base:
+  translation: {x: 0.65, y: 0.0, z: 0.85}
+  rpy_rad: {roll: 0.0, pitch: 0.0, yaw: -2.356194490192345}    # -135 deg
+
+# left_base_link -> right_base_link (the actual calibration quantity: the
+# right base's pose expressed in the left base's own frame)
+left_base_T_right_base:
+  translation: {x: 0.9192388155425117, y: 0.9192388155425121, z: 0.0}
+  rotation_quaternion_xyzw: [0.0, 0.0, -0.7071067811865476, 0.7071067811865476]
+  rpy_rad: {roll: 0.0, pitch: -0.0, yaw: -1.5707963267948966}  # -90 deg

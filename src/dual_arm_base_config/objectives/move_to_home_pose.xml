@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<root BTCPP_format="4" main_tree_to_execute="Move to Home Pose">
+  <!--
+    Moves both arms to the home pose as one planned dual-arm trajectory, so
+    the arms are checked against each other for the whole motion.
+
+    Joint values live in waypoints/waypoints.yaml, generated and checked by
+    tools/generate_waypoints.py. Do not add joint numbers here.
+  -->
+  <BehaviorTree ID="Move to Home Pose" _description="Moves both arms to the cell's home pose in one collision-checked trajectory.">
+    <Control ID="Sequence" name="TopLevelSequence">
+      <SubTree
+        ID="Move to Named Waypoint (JTC)"
+        _collapsed="true"
+        waypoint_name="Cell Home"
+        joint_group_name="dual_arm"
+        controller_names="dual_arm_controller"
+        controller_action_server="/dual_arm_controller/follow_joint_trajectory"
+        collision_check_params="[{workspace_step: 0.02, override_scene_link_padding: true, link_padding: 0.01}]"
+        velocity_scale_factor="0.5"
+        acceleration_scale_factor="0.5"
+      />
+    </Control>
+  </BehaviorTree>
+  <TreeNodesModel>
+    <SubTree ID="Move to Home Pose">
+      <MetadataFields>
+        <Metadata runnable="true" />
+        <Metadata subcategory="Dual-Arm Cell" />
+      </MetadataFields>
+    </SubTree>
+  </TreeNodesModel>
+</root>

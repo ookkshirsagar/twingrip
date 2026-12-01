@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+
+  <!--
+    Industrial modular fixturing table (dark iron plate, perforation grid,
+    tapered legs, chrome leveling feet: styled after table.png). Reused
+    for both elevated arm tables and the central object table. Exposes a
+    "${prefix}table_top_link" frame centered on the tabletop surface, meant
+    as the mounting parent for whatever sits on the table (a robot base or
+    the manipulation object). The perforation grid is decorative geometry
+    only (no collision), so it doesn't affect physics or the Stage 0/1
+    frame-verification tasks.
+
+    parent             : link this table is fixed to (normally "world")
+    *origin             : pose of the table footprint center (floor level) relative to parent
+    length / width      : tabletop footprint, X / Y [m]
+    height              : floor-to-tabletop-surface height, Z [m]
+    top_thickness       : tabletop slab thickness [m]
+    leg_size            : cross-section of each leg's main shaft [m]
+    hole_rows/hole_cols : perforation grid density
+    hole_radius/depth   : perforation hole size
+    hole_margin         : inset of the grid from the tabletop edge [m]
+  -->
+
+  <xacro:macro name="table_hole" params="x y z radius depth">
+    <visual>
+      <origin xyz="${x} ${y} ${z - depth / 2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${radius}" length="${depth}"/>
+      </geometry>
+      <material name="iron_hole_black">
+        <color rgba="0.03 0.03 0.03 1.0"/>
+      </material>
+    </visual>
+  </xacro:macro>
+
+  <xacro:macro name="table_hole_row" params="i n x0 dx y z radius depth">
+    <xacro:if value="${i &lt; n}">
+      <xacro:table_hole x="${x0 + i * dx}" y="${y}" z="${z}" radius="${radius}" depth="${depth}"/>
+      <xacro:table_hole_row i="${i + 1}" n="${n}" x0="${x0}" dx="${dx}" y="${y}" z="${z}" radius="${radius}" depth="${depth}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <xacro:macro name="table_hole_grid" params="j n_rows y0 dy n_cols x0 dx z radius depth">
+    <xacro:if value="${j &lt; n_rows}">
+      <xacro:table_hole_row i="0" n="${n_cols}" x0="${x0}" dx="${dx}" y="${y0 + j * dy}" z="${z}" radius="${radius}" depth="${depth}"/>
+      <xacro:table_hole_grid j="${j + 1}" n_rows="${n_rows}" y0="${y0}" dy="${dy}" n_cols="${n_cols}" x0="${x0}" dx="${dx}" z="${z}" radius="${radius}" depth="${depth}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <xacro:macro name="table_leg" params="x y leg_size leg_height">
+    <xacro:property name="foot_height" value="0.02"/>
+    <xacro:property name="collar_height" value="0.03"/>
+    <xacro:property name="collar_size" value="${leg_size * 1.35}"/>
+    <xacro:property name="shaft_height" value="${leg_height - foot_height - collar_height}"/>
+
+    <!-- collar: mounting bracket just under the tabletop -->
+    <visual>
+      <origin xyz="${x} ${y} ${leg_height - collar_height / 2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${collar_size} ${collar_size} ${collar_height}"/>
+      </geometry>
+      <material name="iron_leg_dark">
+        <color rgba="0.16 0.16 0.17 1.0"/>
+      </material>
+    </visual>
+    <!-- shaft -->
+    <visual>
+      <origin xyz="${x} ${y} ${foot_height + shaft_height / 2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${leg_size} ${leg_size} ${shaft_height}"/>
+      </geometry>
+      <material name="iron_leg_dark"/>
+    </visual>
+    <!-- chrome leveling foot -->
+    <visual>
+      <origin xyz="${x} ${y} ${foot_height / 2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${leg_size * 0.6}" length="${foot_height}"/>
+      </geometry>
+      <material name="chrome_foot">
+        <color rgba="0.78 0.78 0.8 1.0"/>
+      </material>
+    </visual>
+    <!-- single bounding-box collision for the whole leg: physics doesn't need per-segment detail -->
+    <collision>
+      <origin xyz="${x} ${y} ${leg_height / 2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${leg_size} ${leg_size} ${leg_height}"/>
+      </geometry>
+    </collision>
+  </xacro:macro>
+
+  <xacro:macro name="table"
+               params="prefix parent *origin length width height
+                       top_thickness=0.05 leg_size=0.06
+                       hole_rows=6 hole_cols=6 hole_radius=0.006 hole_depth=0.012 hole_margin=0.07">
+
+    <xacro:property name="leg_height" value="${height - top_thickness}"/>
+    <xacro:property name="leg_x" value="${length / 2 - leg_size / 2}"/>
+    <xacro:property name="leg_y" value="${width / 2 - leg_size / 2}"/>
+
+    <link name="${prefix}table_link">
+      <visual>
+        <origin xyz="0 0 ${height - top_thickness / 2}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${length} ${width} ${top_thickness}"/>
+        </geometry>
+        <material name="iron_plate_dark">
+          <color rgba="0.13 0.13 0.14 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${height - top_thickness / 2}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${length} ${width} ${top_thickness}"/>
+        </geometry>
+      </collision>
+
+      <xacro:table_hole_grid j="0" n_rows="${hole_rows}"
+        y0="${-(width / 2 - hole_margin)}" dy="${(width - 2 * hole_margin) / (hole_rows - 1)}"
+        n_cols="${hole_cols}"
+        x0="${-(length / 2 - hole_margin)}" dx="${(length - 2 * hole_margin) / (hole_cols - 1)}"
+        z="${height}" radius="${hole_radius}" depth="${hole_depth}"/>
+
+      <xacro:table_leg x="${leg_x}" y="${leg_y}" leg_size="${leg_size}" leg_height="${leg_height}"/>
+      <xacro:table_leg x="${leg_x}" y="${-leg_y}" leg_size="${leg_size}" leg_height="${leg_height}"/>
+      <xacro:table_leg x="${-leg_x}" y="${leg_y}" leg_size="${leg_size}" leg_height="${leg_height}"/>
+      <xacro:table_leg x="${-leg_x}" y="${-leg_y}" leg_size="${leg_size}" leg_height="${leg_height}"/>
+
+      <inertial>
+        <mass value="20.0"/>
+        <origin xyz="0 0 ${height / 2}" rpy="0 0 0"/>
+        <inertia ixx="1.0" ixy="0" ixz="0" iyy="1.0" iyz="0" izz="1.0"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}table_fixed_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}table_link"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+
+    <!-- Mounting frame at the tabletop surface center -->
+    <link name="${prefix}table_top_link"/>
+    <joint name="${prefix}table_top_joint" type="fixed">
+      <parent link="${prefix}table_link"/>
+      <child link="${prefix}table_top_link"/>
+      <origin xyz="0 0 ${height}" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+</robot>
