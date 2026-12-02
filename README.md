@@ -16,8 +16,8 @@ real robot.
 
 ## Demo
 
-Rendered directly from MuJoCo, outside MoveIt Pro. Click a clip to open its
-video.
+Rendered directly from MuJoCo, outside MoveIt Pro. Clicking a clip opens the
+page of its MP4; choose **View raw** there to download it.
 
 | Cooperative lift | Moving a held object |
 |---|---|
